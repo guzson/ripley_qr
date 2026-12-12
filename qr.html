@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generador de QR</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:480px;margin:30px auto;padding:0 20px;color:#0b2e6b;text-align:center}
+input{width:100%;padding:12px;border:2px solid #c7dcfb;border-radius:12px;font-size:1rem;margin:10px 0}
+button{background:#1d4ed8;color:#fff;border:0;padding:12px 24px;border-radius:12px;font-weight:700;font-size:1rem;cursor:pointer}
+#qr{display:flex;justify-content:center;margin:24px 0}
+.mini{font-size:.85rem;color:#5a73a0}
+</style>
+</head>
+<body>
+<h1>Generador de código QR</h1>
+<p>Pega aquí el enlace de tu página ya publicada (GitHub Pages o Render).</p>
+<input id="url" placeholder="https://tu-usuario.github.io/ripley-qr/">
+<button id="gen">Generar QR</button>
+<div id="qr"></div>
+<button id="dl" style="display:none">Descargar QR (PNG)</button>
+<p class="mini">Necesita internet para cargar la librería del QR. Imprime o pega el QR en el cartel de tienda.</p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const box=document.getElementById('qr'),dl=document.getElementById('dl');
+document.getElementById('gen').onclick=()=>{
+  const u=document.getElementById('url').value.trim();
+  if(!/^https?:\/\//.test(u)){alert('Pega un enlace que empiece con https://');return;}
+  box.innerHTML='';
+  new QRCode(box,{text:u,width:260,height:260,correctLevel:QRCode.CorrectLevel.H});
+  setTimeout(()=>{dl.style.display='inline-block'},150);
+};
+dl.onclick=()=>{
+  const c=box.querySelector('canvas');const a=document.createElement('a');
+  a.href=c?c.toDataURL('image/png'):box.querySelector('img').src;a.download='qr-ripley.png';a.click();
+};
+</script>
+</body>
+</html>

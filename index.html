@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Proyecto académico: conoce la tarjeta a tu ritmo, revisa el estado de tu pedido y el stock real.">
+  <meta name="theme-color" content="#0a2540">
+  <title>Ripley</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%232563eb%27/%3E%3Cpath d=%27M14 14h14v14H14zM36 14h14v14H36zM14 36h14v14H14zM36 36h6v6h-6zM46 36h4v14h-4zM36 46h6v4h-6z%27 fill=%27white%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 7L12 12l8.7-5M12 22V12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5.1 4.9 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.4l7-.9z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></symbol>
+  </defs>
+</svg>
+
+<div class="announce"></div>
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="#inicio" style="display:inline-flex;align-items:center;gap:8px;">
+      <img id="logoImg" class="logo-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQED5qbvq24pPKwxyQ2vVyjxiWkATWwuxa_w6XnxEHvOg&s=10" alt="Logo Ripley" referrerpolicy="no-referrer">
+      <span class="brand-t">RIPLEY</span>
+    </a>
+    <nav id="nav" aria-label="Principal">
+      <a href="#como">Cómo funciona</a>
+      <a href="#tarjeta">Tarjeta</a>
+      <a href="#pedido">Pedido</a>
+      <a href="#stock">Stock</a>
+      <a href="#asistente">Asistente</a>
+      <a href="#faq">Preguntas</a>
+      <a href="#tarjeta" id="navCuenta" class="nav-cta">Crear cuenta</a>
+      <a href="#opinion">Opinión</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text reveal">
+        <span class="pill"><svg class="ic sm"><use href="#i-spark"/></svg> Experiencia con IA · Tú decides</span>
+        <h1>Compra con calma. <span>Sin presiones.</span></h1>
+        <p class="lead">Conoce la tarjeta a tu ritmo, sigue tu pedido paso a paso y confirma el stock real antes de pagar. Todo desde tu celular, con solo escanear un QR.</p>
+        <div class="hero-btns">
+          <a class="btn btn-light" href="#tarjeta">Conocer la tarjeta</a>
+          <a class="btn btn-outline" href="#pedido">Ver mi pedido</a>
+        </div>
+        <div class="kpis">
+          <div><strong>QR</strong><span>en tienda</span></div>
+          <div><strong>IA</strong><span>asistente 24/7</span></div>
+          <div><strong>0</strong><span>presión de venta</span></div>
+        </div>
+        <ul class="trust">
+          <li><svg class="ic sm"><use href="#i-lock"/></svg> Tus datos, solo con tu permiso</li>
+          <li><svg class="ic sm"><use href="#i-check"/></svg> Sin llamadas insistentes</li>
+        </ul>
+      </div>
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="ph-head"><b>Bienvenido</b><small>Pasillo Mujer · Piso 2</small></div>
+          <div class="ph-body">
+            <div class="ph-bubble"><svg class="ic sm"><use href="#i-spark"/></svg> ¡Hola! ¿Qué quieres ver?</div>
+            <div class="ph-opt"><svg class="ic"><use href="#i-tag"/></svg> Promociones para ti</div>
+            <div class="ph-opt"><svg class="ic"><use href="#i-box"/></svg> Mi pedido</div>
+            <div class="ph-opt"><svg class="ic"><use href="#i-shield"/></svg> Conocer la tarjeta</div>
+            <div class="ph-note">Tú decides. Sin presión.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como" class="section">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Cómo funciona</span><h2>Tres pasos, a tu ritmo</h2></div>
+      <div class="steps">
+        <div class="step reveal"><span class="step-n">1</span><svg class="ic xl"><use href="#i-qr"/></svg><h3>Escanea el QR</h3><p>Encuentra el cartel en el pasillo o en caja y escanéalo con la cámara de tu celular.</p></div>
+        <div class="step reveal"><span class="step-n">2</span><svg class="ic xl"><use href="#i-chart"/></svg><h3>Explora</h3><p>Mira promociones, beneficios de la tarjeta, el estado de tu pedido y el stock real.</p></div>
+        <div class="step reveal"><span class="step-n">3</span><svg class="ic xl"><use href="#i-check"/></svg><h3>Tú decides</h3><p>Afíliate si quieres, o sigue comprando. Nadie te aborda ni te presiona.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROBLEMAS -->
+  <section id="problemas" class="section alt">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">El proyecto</span><h2>Dos problemas, una misma solución</h2><p class="sub">Partimos de dos situaciones que afectan la experiencia de compra y la confianza del cliente.</p></div>
+      <div class="cols2 flat">
+        <article class="problem reveal">
+          <span class="p-n">1</span>
+          <h3>Oferta incómoda de la tarjeta de crédito en tienda</h3>
+          <p>La tarjeta se ofrece mediante promotores que abordan a los clientes en pasillos y cajas. Muchos se sienten presionados y rechazan por reflejo, sin conocer los beneficios. Empeora la experiencia, desgasta al personal y reduce las tarjetas captadas.</p>
+          <div class="sol"><svg class="ic sm"><use href="#i-check"/></svg> Solución: QR en tienda para informarse a su ritmo.</div>
+        </article>
+        <article class="problem reveal">
+          <span class="p-n">2</span>
+          <h3>Falta de seguimiento claro de pedidos y stock online</h3>
+          <p>Los clientes no siempre saben en qué estado está su pedido y a veces el stock mostrado no existe. Genera ansiedad, reclamos, cancelaciones y llamadas repetidas al call center, y reduce la confianza en la marca.</p>
+          <div class="sol"><svg class="ic sm"><use href="#i-check"/></svg> Solución: estado paso a paso y stock verificado con reserva.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARJETA -->
+  <section id="tarjeta" class="section">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Tarjeta Ripley</span><h2>Elige cómo quieres continuar</h2><p class="sub">Sin presión: puedes mirar todos los beneficios sin dejar datos, o crear tu cuenta y recibir la información por correo.</p></div>
+
+      <div class="choices reveal">
+        <button class="choice" id="chVer" type="button">
+          <span class="choice-ic"><svg class="ic"><use href="#i-eye"/></svg></span>
+          <h3>Solo ver los beneficios</h3>
+          <p>Mira todo lo que te estás perdiendo por no ser socio. No pedimos ningún dato.</p>
+          <span class="choice-go">Ver beneficios →</span>
+        </button>
+        <button class="choice primary" id="chCrear" type="button">
+          <span class="choice-ic"><svg class="ic"><use href="#i-user"/></svg></span>
+          <h3>Crear mi cuenta</h3>
+          <p>Activa tu perfil y recibe la información de la tarjeta en tu correo.</p>
+          <span class="choice-go">Crear cuenta →</span>
+        </button>
+      </div>
+      <div class="center"><button class="linkbtn" id="btnAhoraNo" type="button">Ahora no, seguir comprando</button></div>
+      <p id="msgAhoraNo" class="note ok hidden center">Sin problema. Sigue comprando tranquilo.</p>
+
+      <!-- BENEFICIOS -->
+      <div id="panelBeneficios" class="panel-b hidden">
+        <div class="panel-h"><h3>Lo que te estás perdiendo por no ser socio</h3><span class="mini">Beneficios de ejemplo para el proyecto. Las condiciones reales las define la empresa.</span></div>
+        <div id="perks" class="perks"></div>
+
+        <div class="cols2">
+          <article class="card">
+            <h3>Compara: con y sin cuenta</h3>
+            <table class="compare" id="compare"></table>
+          </article>
+          <article class="card">
+            <div class="card-h"><h3>Simula tu ahorro</h3><span class="ia"><svg class="ic xs"><use href="#i-spark"/></svg> IA</span></div>
+            <label for="gasto" class="range-l">Compras al mes <strong id="gastoVal">S/ 400</strong></label>
+            <input type="range" id="gasto" min="100" max="2000" step="50" value="400">
+            <div class="result"><span>Ahorro estimado</span><strong><span id="ahorro">S/ 40</span> <small>al mes</small></strong></div>
+            <div class="result alt2"><span>En un año</span><strong><span id="ahorroAnual">S/ 480</span></strong></div>
+            <p class="mini">Cálculo de ejemplo (10 %), solo para ilustrar la idea. Cada mes sin cuenta es ahorro que no recibes.</p>
+            <button class="btn btn-primary full-w" id="btnCrear2" type="button">Crear mi cuenta</button>
+          </article>
+        </div>
+      </div>
+
+      
+      <!-- FORMULARIO DE CUENTA -->
+      <form id="formCuenta" class="card form hidden" novalidate autocomplete="off">
+        <div class="card-h"><h3>Crea tu cuenta</h3><span class="ia"><svg class="ic xs"><use href="#i-mail"/></svg> Información por correo</span></div>
+
+        <div class="fields">
+        <div class="fields">
+          <div class="field"><label for="nombre">Nombre</label><input type="text" id="nombre" placeholder="Tu nombre" autocomplete="off" required><small class="hint"></small></div>
+          <div class="field"><label for="apellidos">Apellidos</label><input type="text" id="apellidos" placeholder="Tus apellidos" autocomplete="off" required><small class="hint"></small></div>
+        </div>
+
+        <div class="field">
+          <label for="idValor">Ingresa con</label>
+          <div class="seg" role="tablist" aria-label="Tipo de identificación">
+            <button type="button" class="seg-b active" id="tipoCorreo" role="tab" aria-selected="true">Correo electrónico</button>
+            <button type="button" class="seg-b" id="tipoDni" role="tab" aria-selected="false">DNI</button>
+          </div>
+          <input type="text" id="idValor" inputmode="email" placeholder="tucorreo@ejemplo.com" autocomplete="off" required>
+          <small class="hint" id="idHint"></small>
+        </div>
+
+        <div class="fields">
+          <div class="field">
+            <label for="pass">Contraseña</label>
+            <div class="pass-wrap"><input type="password" id="pass" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required><button type="button" class="eye" id="togglePass" aria-label="Mostrar contraseña"><svg class="ic"><use href="#i-eye"/></svg></button></div>
+            <div class="meter" aria-hidden="true"><span id="meterBar"></span></div>
+            <small class="hint" id="passHint">Usa letras y números.</small>
+          </div>
+          <div class="field"><label for="celular">Número de celular</label><input type="text" id="celular" inputmode="numeric" maxlength="9" placeholder="9XX XXX XXX" autocomplete="off" required><small class="hint"></small></div>
+        </div>
+
+        <label class="hp" aria-hidden="true">No llenar <input type="text" id="web" tabindex="-1" autocomplete="off"></label>
+        <label class="consent"><input type="checkbox" id="consent"> <span>Autorizo que usen mi nombre y correo solo para enviarme información de la tarjeta.</span></label>
+        <div class="decide">
+          <button class="btn btn-primary" id="btnEnviar" type="submit">Crear cuenta y recibir información</button>
+          <button class="btn btn-ghost" id="btnVerPrimero" type="button">Ver los beneficios primero</button>
+        </div>
+        <p class="mini">Prototipo académico. Solo tu nombre, apellidos y correo se guardan en este navegador, y el correo se envía mediante un servicio de envío de emails sin compartirse con terceros. Puedes borrar tus datos cuando quieras. Si te registras con DNI, no podremos enviarte el correo.</p>
+        <p id="msgCuenta" class="note hidden" role="status"></p>
+      </form>
+
+      <!-- CUENTA CREADA -->
+      <div id="cuentaOk" class="card cuenta-ok hidden">
+        <div class="co-top"><span class="avatar big"><svg class="ic"><use href="#i-user"/></svg></span>
+          <div><h3 id="coNombre">Hola</h3><p class="muted" id="coCorreo"></p></div>
+          <span class="status s-verde">Cuenta activa</span></div>
+        <p>Tus beneficios de ejemplo ya aparecen desbloqueados arriba. Revisa tu correo: ahí está el resumen de la información.</p>
+        <button class="btn btn-ghost small" id="btnBorrar" type="button">Cerrar sesión y borrar mis datos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEDIDO -->
+  <section id="pedido" class="section alt">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Seguimiento</span><h2>Mi pedido</h2><p class="sub">Escribe tu número de pedido y mira cada etapa. Pruébalo con <code>RP-204518</code>, <code>RP-300112</code> o <code>RP-100777</code>.</p></div>
+      <form id="formPedido" class="search reveal">
+        <input type="text" id="numPedido" placeholder="Ej: RP-204518" aria-label="Número de pedido">
+        <button class="btn btn-primary" type="submit">Consultar</button>
+      </form>
+      <div id="pedidoRes" class="card hidden"></div>
+    </div>
+  </section>
+
+  <!-- STOCK -->
+  <section id="stock" class="section">
+    <div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Disponibilidad</span><h2>Stock real, antes de pagar</h2><p class="sub">Elige una prenda. Si hay unidades, puedes reservarla por 10 minutos.</p></div>
+      <div id="catChips" class="cat-chips reveal" role="tablist" aria-label="Categorías"></div>
+      <div id="prodGrid" class="prod-grid reveal"></div>
+      <div id="stockRes" class="card hidden"></div>
+    </div>
+  </section>
+
+  <!-- ASISTENTE -->
+  <section id="asistente" class="section alt">
+    <div class="wrap narrow">
+      <div class="head reveal"><span class="eyebrow">Asistente</span><h2>Resuelve tus dudas al instante</h2><p class="sub">Disponible a cualquier hora.</p></div>
+      <div class="chat reveal">
+        <div class="chat-top"><span class="avatar"><svg class="ic"><use href="#i-spark"/></svg></span><div><b>Asistente IA</b><small>Respuestas de ejemplo</small></div></div>
+        <div id="chatLog" class="log" aria-live="polite"></div>
+        <div id="chips" class="chips"></div>
+        <form id="chatForm" class="chat-in">
+          <input type="text" id="chatInput" placeholder="Escribe tu pregunta…" autocomplete="off" aria-label="Pregunta">
+          <button class="btn btn-primary" type="submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ -->
+  <section id="faq" class="section">
+    <div class="wrap narrow">
+      <div class="head reveal"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que más nos preguntan</h2></div>
+      <div class="faq reveal">
+        <details><summary>¿Me van a llamar o a insistir si escaneo el QR?</summary><p>No. El QR existe justamente para que te informes por tu cuenta. Solo recibes contacto si tú dejas tus datos y lo autorizas.</p></details>
+        <details><summary>¿Es obligatorio crear una cuenta o afiliarme?</summary><p>No. Puedes ver todos los beneficios sin dejar datos, elegir "Ahora no" y seguir comprando con normalidad.</p></details>
+        <details><summary>¿Cómo sé si un producto tiene stock real?</summary><p>En la sección Stock ves un semáforo: verde (disponible), amarillo (pocas unidades) o rojo (agotado). Si hay unidades, puedes reservarlas 10 minutos mientras pagas.</p></details>
+        <details><summary>¿Tengo que llamar al call center para saber mi pedido?</summary><p>No. En la sección Mi pedido ves cada etapa y una hora estimada de entrega.</p></details>
+        <details><summary>¿Qué pasa con mis datos si creo una cuenta?</summary><p>Tu nombre y correo se guardan solo en tu navegador y se usan únicamente para enviarte la información de la tarjeta. Puedes borrarlos cuando quieras desde "Cerrar sesión y borrar mis datos".</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPINION -->
+  <section id="opinion" class="section alt">
+    <div class="wrap narrow">
+      <div class="head reveal"><span class="eyebrow">Tu opinión</span><h2>Cuéntanos tu experiencia</h2><p class="sub">Cuatro preguntas rápidas para entender mejor la oferta de la tarjeta en tienda y el seguimiento de pedidos.</p></div>
+      <form id="formEncuesta" class="card form reveal">
+        <fieldset>
+          <legend><span>1</span> ¿Cómo te sentiste la última vez que te ofrecieron la tarjeta en tienda?</legend>
+          <div class="opts">
+            <label><input type="radio" name="q1" value="Cómodo"> Cómodo</label>
+            <label><input type="radio" name="q1" value="Indiferente"> Indiferente</label>
+            <label><input type="radio" name="q1" value="Presionado"> Presionado</label>
+            <label><input type="radio" name="q1" value="Nunca me la ofrecieron"> Nunca me la ofrecieron</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>2</span> ¿Preferirías informarte por tu cuenta con un QR en lugar de que te aborden?</legend>
+          <div class="opts">
+            <label><input type="radio" name="q2" value="Sí"> Sí</label>
+            <label><input type="radio" name="q2" value="Tal vez"> Tal vez</label>
+            <label><input type="radio" name="q2" value="No"> No</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>3</span> ¿Alguna vez compraste online algo que luego se canceló por falta de stock?</legend>
+          <div class="opts">
+            <label><input type="radio" name="q3" value="Sí"> Sí</label>
+            <label><input type="radio" name="q3" value="No"> No</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span>4</span> ¿Qué aviso te daría más tranquilidad sobre tu pedido?</legend>
+          <div class="opts">
+            <label><input type="radio" name="q4" value="Confirmación inmediata"> Confirmación inmediata</label>
+            <label><input type="radio" name="q4" value="Estado paso a paso"> Estado paso a paso</label>
+            <label><input type="radio" name="q4" value="Hora estimada de entrega"> Hora estimada de entrega</label>
+          </div>
+        </fieldset>
+        <label class="full">Algo más que quieras contarnos (opcional)
+          <textarea id="comentario" rows="3" placeholder="Tu comentario…"></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">Enviar mis respuestas</button>
+        <p id="msgEncuesta" class="note ok hidden"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand"><strong>Proyecto académico</strong></div>
+      <p class="foot-t">Una experiencia de compra más clara y sin presión, con QR e inteligencia artificial.</p>
+    </div>
+    <div>
+      <h4>Secciones</h4>
+      <a href="#tarjeta">Tarjeta</a><a href="#pedido">Mi pedido</a><a href="#stock">Stock</a><a href="#asistente">Asistente</a>
+    </div>
+    <div>
+      <h4>Proyecto</h4>
+      <p>Diseño de Productos y Servicios</p><p>Universidad Tecnológica del Perú</p>
+    </div>
+  </div>
+  <div class="wrap foot-base">Prototipo académico de estudiantes. No es un sitio oficial de la empresa. Los datos mostrados son de ejemplo.<br>Fotos de ropa y calzado: Avtar Singh, L S, Patti Black, Stephen Murphy, David Lezcano, Ian ODonnell, MariaBeatrice Alonzi y Erik Mclean en <a href="https://unsplash.com" target="_blank" rel="noopener" style="display:inline;color:#c9d8f2">Unsplash</a>.</div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
